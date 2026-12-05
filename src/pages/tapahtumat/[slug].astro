@@ -59,7 +59,7 @@ const speakerContactHref = `mailto:work@jarkkomoilanen.com?subject=${encodeURICo
         <div class="event-details">
           <div><span>{event.planning ? 'Ajankohta' : 'Päivä ja aika'}</span><strong>{event.dateLabel ?? `${formatEventDate(event.startTime!)} Suomen aikaa`}</strong></div>
           <div><span>Muoto</span><strong>{event.formatLabel ?? 'Maksuton online-keskustelu'}</strong></div>
-          <div><span>{event.planning ? 'Ilmoittautuminen' : 'Tallenne'}</span><strong>{event.planning ? 'Avautuu myöhemmin' : 'Tilaisuutta ei tallenneta'}</strong></div>
+          <div><span>{event.planning ? 'Ilmoittautuminen' : 'Tallenne'}</span><strong>{event.planning ? (event.registrationStatus === 'open' ? 'Avoinna' : 'Avautuu myöhemmin') : 'Tilaisuutta ei tallenneta'}</strong></div>
         </div>
         <section class="event-body-grid">
           <div>
@@ -79,17 +79,11 @@ const speakerContactHref = `mailto:work@jarkkomoilanen.com?subject=${encodeURICo
               </div>
             )}
           </div>
-          {event.planning ? (
-            <aside class="registration-panel registration-open speaker-callout" id="alustajaksi">
-              <p class="event-kicker">Alustajaksi?</p>
-              <h2>Etsimme vielä alustajaa.</h2>
-              <p>Haluatko tuoda oman näkökulmasi, kokemuksesi tai kysymyksesi yhteiseen keskusteluun? Ota yhteyttä, niin jutellaan alustuksesta.</p>
-              <a class="orange-button" href={speakerContactHref}>Ota yhteyttä <span aria-hidden="true">↗</span></a>
-            </aside>
-          ) : event.registrationStatus === 'open' && event.registrationFormId ? (
+          <div class="event-side-panels">
+          {event.registrationStatus === 'open' && event.registrationFormId ? (
             <aside class="registration-panel registration-open" id="ilmoittaudu">
               <p class="event-kicker">Tule mukaan</p>
-              <p class="registration-guidance">Syötä sähköpostiosoitteesi ja lähetä ilmoittautuminen. Osallistumislinkki lähetetään ilmoittautuneille sähköpostitse ennen tilaisuutta.</p>
+              <p class="registration-guidance">{event.planning ? 'Syötä sähköpostiosoitteesi ja lähetä ilmoittautuminen. Tapahtuman tarkemmat tiedot lähetetään sähköpostitse ennen tilaisuutta.' : 'Syötä sähköpostiosoitteesi ja lähetä ilmoittautuminen. Osallistumislinkki lähetetään ilmoittautuneille sähköpostitse ennen tilaisuutta.'}</p>
               {typeof event.registrationCount === 'number' && event.registrationCount > 0 && (
                 <p class="registration-count">Jo <strong>{event.registrationCount}</strong> henkilöä on ilmoittautunut mukaan.</p>
               )}
@@ -101,13 +95,22 @@ const speakerContactHref = `mailto:work@jarkkomoilanen.com?subject=${encodeURICo
                 </p>
               </div>
             </aside>
-          ) : (
+          ) : !event.planning ? (
             <aside class="registration-panel" id="ilmoittaudu">
               <p class="event-kicker">Tule mukaan</p>
               <h2>Ilmoittautuminen avautuu pian.</h2>
               <p>Tilaisuus on maksuton. Tällä sivulla julkaistaan ilmoittautumislinkki, kun se on avoinna.</p>
             </aside>
+          ) : null}
+          {event.planning && (
+            <aside class="registration-panel registration-open speaker-callout" id="alustajaksi">
+              <p class="event-kicker">Alustajaksi?</p>
+              <h2>Etsimme vielä alustajaa.</h2>
+              <p>Haluatko tuoda oman näkökulmasi, kokemuksesi tai kysymyksesi yhteiseen keskusteluun? Ota yhteyttä, niin jutellaan alustuksesta.</p>
+              <a class="orange-button" href={speakerContactHref}>Ota yhteyttä <span aria-hidden="true">↗</span></a>
+            </aside>
           )}
+          </div>
         </section>
         {event.audience && (
           <section class="audience-section">

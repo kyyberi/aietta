@@ -56,7 +56,7 @@ const latestNews = sortNewsByDate(await getCollection('uutiset', ({ data }) => !
                     <p>{event.dateLabel}</p>
                     <h4><a href={`/tapahtumat/${event.slug}/`}>{event.title}</a></h4>
                     <p>{event.subtitle}</p>
-                    <a class="text-link" href={`/tapahtumat/${event.slug}/`}>Katso alustajakutsu</a>
+                    <a class="text-link" href={`/tapahtumat/${event.slug}/`}>{event.registrationStatus === 'open' ? 'Ilmoittaudu ja katso tapahtuman tiedot' : 'Katso alustajakutsu'}</a>
                   </article>
                 ))}
               </div>
