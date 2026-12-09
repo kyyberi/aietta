@@ -31,7 +31,7 @@ const eventHref = `/tapahtumat/${event.slug}/`;
     {event.registrationStatus === 'open' && event.registrationFormId ? (
       <a class="orange-button" href={eventHref}>Ilmoittaudu <span aria-hidden="true">→</span></a>
     ) : (
-      <span class="registration-soon">Ilmoittautuminen<br />avautuu pian</span>
+      <span class="registration-soon">Ilmoittautuminen<br />{event.registrationStatus === 'closed' ? 'on suljettu' : 'avautuu pian'}</span>
     )}
   </div>
 </article>

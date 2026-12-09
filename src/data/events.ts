@@ -87,7 +87,7 @@ export const events: Event[] = [
     ],
     registrationFormId: 'LYjR3h',
     registrationCount: 31,
-    registrationStatus: 'open',
+    registrationStatus: 'closed',
     published: true,
   },
   {

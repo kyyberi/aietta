@@ -39,7 +39,7 @@ const eventSchema = event.startTime && event.endTime ? {
     url: eventUrl,
     price: '0',
     priceCurrency: 'EUR',
-    availability: 'https://schema.org/InStock',
+    availability: event.registrationStatus === 'closed' ? 'https://schema.org/OffMarket' : 'https://schema.org/InStock',
   },
 } : undefined;
 const speakerContactHref = `mailto:work@jarkkomoilanen.com?subject=${encodeURIComponent(`Alustus: ${event.title}`)}`;
@@ -94,6 +94,10 @@ const speakerContactHref = `mailto:work@jarkkomoilanen.com?subject=${encodeURICo
                   <a href={`mailto:work@jarkkomoilanen.com?subject=${encodeURIComponent(`Ilmoittautuminen: ${event.title}`)}`}>ilmoittaudu sähköpostilla</a>.
                 </p>
               </div>
+            </aside>
+          ) : event.registrationStatus === 'closed' ? (
+            <aside class="registration-panel" id="ilmoittaudu">
+              <h2>Ilmoittautuminen on suljettu.</h2>
             </aside>
           ) : !event.planning ? (
             <aside class="registration-panel" id="ilmoittaudu">
