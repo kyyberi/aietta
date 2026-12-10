@@ -131,7 +131,12 @@ export const events: Event[] = [
         photo: '/images/speakers/markku-rimpela.png',
       },
     ],
-    agenda: [],
+    agenda: [
+      '5 min avaus',
+      '3 × 10 min alustukset',
+      '20 min keskustelu ja yleisökysymykset',
+      '5 min yhteenveto',
+    ],
     registrationFormId: 'uASwjO',
     registrationStatus: 'open',
     planning: true,
