@@ -43,6 +43,7 @@ const eventSchema = !event.planning && event.startTime && event.endTime ? {
   },
 } : undefined;
 const speakerContactHref = `mailto:work@jarkkomoilanen.com?subject=${encodeURIComponent(`Alustus: ${event.title}`)}`;
+const hasOpenSpeakerPlace = event.speakers.some((speaker) => speaker.placeholder);
 ---
 
 <BaseLayout title={`${event.title} — AI ETTÄ!`} description={event.description}>
@@ -106,7 +107,7 @@ const speakerContactHref = `mailto:work@jarkkomoilanen.com?subject=${encodeURICo
               <p>Tilaisuus on maksuton. Tällä sivulla julkaistaan ilmoittautumislinkki, kun se on avoinna.</p>
             </aside>
           ) : null}
-          {event.planning && (
+          {event.planning && hasOpenSpeakerPlace && (
             <aside class="registration-panel registration-open speaker-callout" id="alustajaksi">
               <p class="event-kicker">Alustajaksi?</p>
               <h2>Etsimme vielä alustajaa.</h2>
@@ -128,8 +129,8 @@ const speakerContactHref = `mailto:work@jarkkomoilanen.com?subject=${encodeURICo
           </section>
         )}
         <section class="speaker-section">
-          <p class="event-kicker">{event.planning ? 'ALUSTAJAHAKU' : 'KESKUSTELIJAT'}</p>
-          <h2>{event.planning ? 'Alustajat ja avoimet paikat.' : 'Kolme näkökulmaa, yksi yhteinen keskustelu.'}</h2>
+          <p class="event-kicker">{event.planning && hasOpenSpeakerPlace ? 'ALUSTAJAHAKU' : 'KESKUSTELIJAT'}</p>
+          <h2>{event.planning && hasOpenSpeakerPlace ? 'Alustajat ja avoimet paikat.' : 'Kolme näkökulmaa, yksi yhteinen keskustelu.'}</h2>
           <div class="speaker-detail-grid">
             {event.speakers.map((speaker) => (
               <article class="speaker-detail">
