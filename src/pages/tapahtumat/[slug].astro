@@ -16,7 +16,7 @@ const eventUrl = new URL(`/tapahtumat/${event.slug}/`, Astro.site ?? 'https://ai
 const relatedInsights = sortInsightsByDate(
   (await getCollection('oivallukset', ({ data }) => !data.draft)).filter((insight) => insight.data.relatedEventId === event.id),
 );
-const eventSchema = event.startTime && event.endTime ? {
+const eventSchema = !event.planning && event.startTime && event.endTime ? {
   '@context': 'https://schema.org',
   '@type': 'Event',
   name: event.title,

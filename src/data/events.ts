@@ -96,10 +96,12 @@ export const events: Event[] = [
     id: 'tammikuun-2027-tapaaminen',
     slug: 'tammikuun-2027-tapaaminen',
     title: 'AI ETTÄ! -tapaaminen tammikuussa 2027',
-    subtitle: 'Päivämäärä, agenda ja alustajat tarkentuvat.',
+    subtitle: 'Agenda ja alustajat tarkentuvat.',
     description:
-      'Valmistelemme AI ETTÄ! -yhteisön tammikuun 2027 tapaamista. Timo Lehtonen ja Jarkko Moilanen avaavat keskustelua AI:n roolista ohjelmistokehityksessä ja datatuotteiden rakentamisessa. Päivämäärä ja agenda tarkentuvat myöhemmin, ja etsimme vielä yhtä alustajaa.',
-    dateLabel: 'Tammikuu 2027 · päivämäärä tarkentuu',
+      'Valmistelemme AI ETTÄ! -yhteisön tammikuun 2027 tapaamista. Timo Lehtonen ja Jarkko Moilanen avaavat keskustelua AI:n roolista ohjelmistokehityksessä ja datatuotteiden rakentamisessa. Agenda tarkentuu myöhemmin, ja etsimme vielä yhtä alustajaa.',
+    startTime: '2027-01-19T11:00:00+02:00',
+    endTime: '2027-01-19T12:00:00+02:00',
+    dateLabel: '19.1.2027 klo 11–12 Suomen aikaa',
     formatLabel: 'Toteutustapa tarkentuu',
     timezone: 'Europe/Helsinki',
     speakers: [
