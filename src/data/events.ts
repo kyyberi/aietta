@@ -102,7 +102,7 @@ export const events: Event[] = [
     startTime: '2027-01-19T11:00:00+02:00',
     endTime: '2027-01-19T12:00:00+02:00',
     dateLabel: '19.1.2027 klo 11–12 Suomen aikaa',
-    formatLabel: 'Toteutustapa tarkentuu',
+    formatLabel: 'Online-tapahtuma · ei tallenneta',
     timezone: 'Europe/Helsinki',
     speakers: [
       {
