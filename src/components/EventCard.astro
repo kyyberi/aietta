@@ -1,5 +1,5 @@
 ---
-import type { Event } from '../data/events';
+import { formatEventDate, type Event } from '../data/events';
 
 const { event } = Astro.props as { event: Event };
 const eventHref = `/tapahtumat/${event.slug}/`;
@@ -11,8 +11,8 @@ const eventHref = `/tapahtumat/${event.slug}/`;
     <h2><a href={eventHref}>{event.title}</a></h2>
     <p class="event-subtitle">{event.subtitle}</p>
     <div class="event-meta">
-      <span><b aria-hidden="true">▣</b> To 10.12.2026 klo 11–12</span>
-      <span><b aria-hidden="true">▱</b> Maksuton online-keskustelu</span>
+      <span><b aria-hidden="true">▣</b> {event.dateLabel ?? (event.startTime ? formatEventDate(event.startTime) : 'Ajankohta tarkentuu')}</span>
+      <span><b aria-hidden="true">▱</b> {event.formatLabel ?? 'Maksuton online-keskustelu'}</span>
     </div>
   </div>
   <div class="speakers" aria-label="Keskustelijat">

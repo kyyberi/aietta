@@ -30,6 +30,7 @@ export type Event = {
   highlights?: string[];
   audience?: string[];
   planning?: boolean;
+  past?: boolean;
   published: boolean;
 };
 
@@ -40,7 +41,7 @@ export const events: Event[] = [
     title: 'AI tarvitsee muutakin kuin teknologiaa',
     subtitle: 'Tuoteajattelu · yhteinen ymmärrys · vastuullinen toteutus',
     description:
-      'Tekoälyn hyödyntäminen ei ratkea pelkästään teknisillä valinnoilla. Keskustelemme siitä, miten yhteinen ymmärrys, tuoteajattelu ja vastuullinen toteutus tekevät muutoksesta käytännöllistä.',
+      'Tekoälyn hyödyntäminen ei ratkea pelkästään teknisillä valinnoilla. Tapahtumassa keskusteltiin siitä, miten yhteinen ymmärrys, tuoteajattelu ja vastuullinen toteutus tekevät muutoksesta käytännöllistä.',
     startTime: '2026-12-10T11:00:00+02:00',
     endTime: '2026-12-10T12:00:00+02:00',
     timezone: 'Europe/Helsinki',
@@ -88,6 +89,7 @@ export const events: Event[] = [
     registrationFormId: 'LYjR3h',
     registrationCount: 31,
     registrationStatus: 'closed',
+    past: true,
     published: true,
   },
   {
