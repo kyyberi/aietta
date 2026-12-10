@@ -95,7 +95,7 @@ export const events: Event[] = [
   {
     id: 'tammikuun-2027-tapaaminen',
     slug: 'tammikuun-2027-tapaaminen',
-    title: 'AI ETTÄ! -tapaaminen tammikuussa 2027',
+    title: 'Ihminen tekoälyn rinnalla – kuka johtaa, rakentaa ja tarkistaa?',
     subtitle: 'Tekoäly ohjelmistokehityksessä, datatuotteissa ja johtamisessa',
     description:
       'Miten tekoälyn työn voi tarkistaa, missä datatuotteen rakentamisessa tarvitaan ihmistä ja miten henkilöstöä valmennetaan muutokseen? Timo Lehtonen, Jarkko Moilanen ja Markku Rimpelä avaavat keskustelua ohjelmistokehityksen, datatuotteiden ja johtamisen näkökulmista.',
