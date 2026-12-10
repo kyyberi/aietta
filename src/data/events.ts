@@ -96,9 +96,9 @@ export const events: Event[] = [
     id: 'tammikuun-2027-tapaaminen',
     slug: 'tammikuun-2027-tapaaminen',
     title: 'AI ETTÄ! -tapaaminen tammikuussa 2027',
-    subtitle: 'Agenda tarkentuu.',
+    subtitle: 'Tekoäly ohjelmistokehityksessä, datatuotteissa ja johtamisessa',
     description:
-      'Valmistelemme AI ETTÄ! -yhteisön tammikuun 2027 tapaamista. Timo Lehtonen, Jarkko Moilanen ja Markku Rimpelä avaavat keskustelua tekoälystä ohjelmistokehityksen, datatuotteiden ja johtamisen näkökulmista. Agenda tarkentuu myöhemmin.',
+      'Miten tekoälyn työn voi tarkistaa, missä datatuotteen rakentamisessa tarvitaan ihmistä ja miten henkilöstöä valmennetaan muutokseen? Timo Lehtonen, Jarkko Moilanen ja Markku Rimpelä avaavat keskustelua ohjelmistokehityksen, datatuotteiden ja johtamisen näkökulmista.',
     startTime: '2027-01-19T11:00:00+02:00',
     endTime: '2027-01-19T12:00:00+02:00',
     dateLabel: '19.1.2027 klo 11–12 Suomen aikaa',
